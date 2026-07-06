@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\HomestayUnit;
+use App\Models\StockOut;
 use Illuminate\Support\Facades\Validator;
 
 class HomestayUnitController extends Controller
@@ -114,6 +115,14 @@ class HomestayUnitController extends Controller
 
     public function destroy(string $id)
     {
+        $hasStockOut = StockOut::where('homestay_unit_id', $id)->exists();
+
+        if ($hasStockOut) {
+            return redirect()
+                ->route('homestay.index')
+                ->with('error', 'Cannot delete this homestay unit because it is used in Stock Out records.');
+        }
+
         $homestay = HomestayUnit::findOrFail($id);
         $homestay->delete();
 

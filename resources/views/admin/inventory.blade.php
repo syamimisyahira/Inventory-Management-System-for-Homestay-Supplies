@@ -44,6 +44,10 @@
 <div class="success-box">{{ session('success') }}</div>
 @endif
 
+@if(session('error'))
+<div class="error-box">{{ session('error') }}</div>
+@endif
+
 <div class="table-container">
     <table>
         <thead>

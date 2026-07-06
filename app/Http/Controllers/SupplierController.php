@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Supplier;
+use App\Models\Purchase;
+use App\Models\StockIn;
 use Illuminate\Support\Facades\Validator;
 
 class SupplierController extends Controller
@@ -127,6 +129,15 @@ class SupplierController extends Controller
 
     public function destroy(string $id)
     {
+        $hasPurchase = Purchase::where('supplier_id', $id)->exists();
+        $hasStockIn = StockIn::where('supplier_id', $id)->exists();
+
+        if ($hasPurchase || $hasStockIn) {
+            return redirect()
+                ->route('suppliers.index')
+                ->with('error', 'Cannot delete this supplier because it is currently used in Purchase or Stock In records.');
+        }
+
         Supplier::findOrFail($id)->delete();
         return redirect()
             ->route('suppliers.index')

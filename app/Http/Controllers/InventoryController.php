@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Inventory;
+use App\Models\Purchase;
+use App\Models\StockIn;
+use App\Models\StockOut;
+use App\Models\DamageMissingRecord;
 use Illuminate\Support\Facades\Validator;
 
 class InventoryController extends Controller
@@ -173,6 +177,17 @@ class InventoryController extends Controller
 
     public function destroy(string $id)
     {
+        $hasPurchase = Purchase::where('item_id', $id)->exists();
+        $hasStockIn = StockIn::where('item_id', $id)->exists();
+        $hasStockOut = StockOut::where('item_id', $id)->exists();
+        $hasDamage = DamageMissingRecord::where('item_id', $id)->exists();
+
+        if ($hasPurchase || $hasStockIn || $hasStockOut || $hasDamage) {
+            return redirect()
+                ->route('inventory.index')
+                ->with('error', 'Cannot delete this inventory item because it is currently used in other records.');
+        }
+        
         $inventory = Inventory::findOrFail($id);
         $inventory->delete();
 
