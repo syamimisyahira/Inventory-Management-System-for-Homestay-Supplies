@@ -14,7 +14,6 @@
         <select name="status" class="filter-box" onchange="this.form.submit()">
             <option value="">All Status</option>
             <option value="Available" {{ request('status') == 'Available' ? 'selected' : '' }}>Available</option>
-            <option value="Occupied" {{ request('status') == 'Occupied' ? 'selected' : '' }}>Occupied</option>
             <option value="Maintenance" {{ request('status') == 'Maintenance' ? 'selected' : '' }}>Maintenance</option>
         </select>
 
