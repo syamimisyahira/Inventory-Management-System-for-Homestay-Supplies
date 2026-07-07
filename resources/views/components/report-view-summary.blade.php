@@ -70,7 +70,6 @@
         $selectedUnit = $homestays->where('homestay_unit_id', request('unit'))->first();
     @endphp
     <p><strong>Total Quantity Used for Unit {{ $selectedUnit->unit_name }}:</strong> {{ $records->sum('quantity_used') }} item(s)</p>
-    <hr>
     <p><strong>Total Stock Out:</strong> {{ $records->count() }}</p>
 @endif
 
